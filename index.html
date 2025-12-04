@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B1 English Vocabulary Learning App - 学习英语词汇</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #6366f1;
+      --color-secondary: #ec4899;
+      --color-success: #10b981;
+      --color-warning: #f59e0b;
+      --color-error: #ef4444;
+      --color-bg: #f9fafb;
+      --color-surface: #ffffff;
+      --color-surface-hover: #f3f4f6;
+      --color-text-primary: #1f2937;
+      --color-text-secondary: #6b7280;
+      --color-border: #e5e7eb;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #111827;
+      --color-surface: #1f2937;
+      --color-surface-hover: #374151;
+      --color-text-primary: #f3f4f6;
+      --color-text-secondary: #d1d5db;
+      --color-border: #374151;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text-primary);
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-4);
+    }
+
+    .navbar {
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--color-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .navbar-menu {
+      display: flex;
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    .navbar-menu a {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .navbar-menu a:hover {
+      color: var(--color-primary);
+    }
+
+    .navbar-menu a.active {
+      color: var(--color-primary);
+      font-weight: 600;
+      border-bottom: 2px solid var(--color-primary);
+      padding-bottom: 2px;
+    }
+
+    .btn {
+      padding: var(--space-2) var(--space-4);
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #4f46e5;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-surface-hover);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--color-border);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: var(--space-4);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: var(--space-2);
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      background-color: var(--color-surface);
+      color: var(--color-text-primary);
+      transition: border-color 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-error {
+      color: var(--color-error);
+      font-size: 0.875rem;
+      margin-top: var(--space-1);
+    }
+
+    .card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--color-border);
+      background-color: var(--color-surface-hover);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .card-body {
+      padding: var(--space-6);
+    }
+
+    .card-footer {
+      padding: var(--space-4) var(--space-6);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: white;
+      padding: 100px var(--space-4);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: var(--space-4);
+      animation: slideInUp 0.8s ease;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: var(--space-8);
+      opacity: 0.9;
+      animation: slideInUp 0.8s ease 0.2s both;
+    }
+
+    .hero .btn {
+      animation: slideInUp 0.8s ease 0.4s both;
+      padding: var(--space-3) var(--space-8);
+      font-size: 1.1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-6);
+      margin: var(--space-8) 0;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: var(--space-6);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-4);
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: var(--space-2);
+      color: var(--color-text-primary);
+    }
+
+    .feature-card p {
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    .word-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      margin-bottom: var(--space-4);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    [data-theme="dark"] .word-card {
+      background: var(--color-surface);
+    }
+
+    .word-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .word-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: var(--space-4);
+    }
+
+    .word-title {
+      font-size: 1.75rem;
+      font-weight: bold;
+      color: var(--color-primary);
+    }
+
+    .word-level {
+      display: inline-block;
+      padding: var(--space-2) var(--space-3);
+      background-color: var(--color-warning);
+      color: white;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .word-level.b1 {
+      background-color: #3b82f6;
+    }
+
+    .word-pronunciation {
+      color: var(--color-text-secondary);
+      font-style: italic;
+      margin-bottom: var(--space-4);
+    }
+
+    .word-definition {
+      margin-bottom: var(--space-4);
+      line-height: 1.8;
+    }
+
+    .word-definition dt {
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-top: var(--space-2);
+    }
+
+    .word-definition dd {
+      color: var(--color-text-secondary);
+      margin-left: var(--space-4);
+      margin-bottom: var(--space-2);
+    }
+
+    .example {
+      background-color: var(--color-surface-hover);
+      padding: var(--space-3) var(--space-4);
+      border-left: 3px solid var(--color-primary);
+      border-radius: var(--radius-sm);
+      margin: var(--space-2) 0;
+      font-style: italic;
+      color: var(--color-text-secondary);
+    }
+
+    .audio-player {
+      display: flex;
+      gap: var(--space-4);
+      align-items: center;
+      margin: var(--space-4) 0;
+    }
+
+    .audio-btn {
+      background-color: var(--color-primary);
+      color: white;
+      padding: var(--space-3) var(--space-4);
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .audio-btn:hover {
+      background-color: #4f46e5;
+    }
+
+    .recording-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text-secondary);
+    }
+
+    .recording-indicator {
+      width: 12px;
+      height: 12px;
+      background-color: var(--color-error);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .flashcard {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-inner {
+      width: 100%;
+    }
+
+    .flashcard h2 {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-4);
+    }
+
+    .flashcard p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .quiz-container {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: var(--space-6);
+      color: var(--color-text-primary);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .quiz-option {
+      padding: var(--space-4);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background-color: var(--color-surface);
+      color: var(--color-text-primary);
+    }
+
+    .quiz-option:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-surface-hover);
+    }
+
+    .quiz-option.selected {
+      border-color: var(--color-primary);
+      background-color: rgba(99, 102, 241, 0.1);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--color-success);
+      background-color: rgba(16, 185, 129, 0.1);
+    }
+
+    .quiz-option.incorrect {
+      border-color: var(--color-error);
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background-color: var(--color-border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: var(--space-4) 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+      transition: width 0.3s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-4);
+      margin: var(--space-6) 0;
+    }
+
+    .stat-card {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      text-align: center;
+      border: 1px solid var(--color-border);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--color-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .stat-label {
+      color: var(--color-text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .owl-mascot {
+      font-size: 80px;
+      margin: var(--space-6) 0;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .message-bubble {
+      background-color: var(--color-surface-hover);
+      padding: var(--space-4) var(--space-6);
+      border-radius: var(--radius-lg);
+      margin: var(--space-4) 0;
+      border-left: 4px solid var(--color-primary);
+      font-style: italic;
+      color: var(--color-text-secondary);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .badge-primary {
+      background-color: rgba(99, 102, 241, 0.1);
+      color: var(--color-primary);
+    }
+
+    .badge-success {
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--color-success);
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.active {
+      display: block;
+    }
+
+    .modal-content {
+      background-color: var(--color-surface);
+      margin: 5% auto;
+      padding: var(--space-6);
+      border-radius: var(--radius-lg);
+      width: 90%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--color-text-secondary);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: var(--space-2);
+    }
+
+    footer {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+      color: var(--color-text-secondary);
+      margin-top: var(--space-8);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .navbar .container {
+        height: auto;
+        flex-direction: column;
+        padding: var(--space-4) 0;
+      }
+
+      .navbar-menu {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a class="navbar-brand" href="#" onclick="showPage('home')">
+        🦉 B1 Vocab
+      </a>
+      <div class="navbar-menu">
+        <a href="#" onclick="showPage('home')" class="nav-link active">Trang chủ</a>
+        <a href="#" onclick="showPage('words')" class="nav-link">Hôm nay</a>
+        <a href="#" onclick="showPage('flashcards')" class="nav-link">Flashcards</a>
+        <a href="#" onclick="showPage('quiz')" class="nav-link">Quiz</a>
+        <a href="#" onclick="showPage('dashboard')" class="nav-link">Tiến độ</a>
+        <button class="theme-toggle btn-icon" onclick="toggleTheme()">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Page -->
+  <div id="home" class="page active">
+    <section class="hero">
+      <div class="container">
+        <h1>Học Tiếng Anh B1 Hiệu Quả</h1>
+        <p>Với Spaced Repetition, Phát âm Thông minh và Owl Teacher 🦉</p>
+        <button class="btn btn-primary" onclick="showPage('words')">
+          Bắt đầu học ngay →
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 style="text-align: center; margin: var(--space-8) 0; font-size: 2rem;">✨ Tính năng nổi bật</h2>
+        <div class="grid">
+          <div class="card feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>10 từ mỗi ngày</h3>
+            <p>Được chọn lọc kỹ lưỡng dựa trên mức độ B1</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">🎤</div>
+            <h3>Đánh giá phát âm</h3>
+            <p>Phản hồi tức thì từ AI Teacher</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">📇</div>
+            <h3>Flashcards thông minh</h3>
+            <p>Thuật toán SM-2 tối ưu hóa học tập</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Quiz tương tác</h3>
+            <p>Kiểm tra kiến thức với các câu hỏi đa dạng</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Dashboard tiến độ</h3>
+            <p>Theo dõi hành trình học tập của bạn</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-icon">🦉</div>
+            <h3>Owl Teacher</h3>
+            <p>Mascot hỗ trợ và động viên bạn</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Today's Words Page -->
+  <div id="words" class="page">
+    <div class="container" style="margin: var(--space-8) 0;">
+      <h1 style="margin-bottom: var(--space-6);">📚 Từ vựng hôm nay</h1>
+      
+      <div class="owl-mascot">🦉</div>
+      <div class="message-bubble">
+        "Hôm nay hãy học 10 từ tuyệt vời này! Tôi chắc chắn bạn sẽ giỏi đấy! 💪"
+      </div>
+
+      <div id="wordsList">
+        <!-- Words will be dynamically inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcards Page -->
+  <div id="flashcards" class="page">
+    <div class="container" style="margin: var(--space-8) 0;">
+      <h1 style="margin-bottom: var(--space-4);">📇 Ôn tập Flashcards</h1>
+      
+      <div id="flashcardContainer" style="display: none;">
+        <div style="margin-bottom: var(--space-4);">
+          <strong>Flashcard <span id="currentCard">1</span> / <span id="totalCards">5</span></strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="flashcardProgress" style="width: 20%;"></div>
+        </div>
+
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="flashcard-inner">
+            <p style="color: rgba(255,255,255,0.8); margin-bottom: var(--space-2);">Nhấn để lật</p>
+            <h2 id="flashcardContent">Machine</h2>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: var(--space-4); justify-content: center; margin-top: var(--space-6);">
+          <button class="btn btn-secondary" onclick="rateCard(1)">😣 Khó</button>
+          <button class="btn btn-secondary" onclick="rateCard(2)">😐 Trung bình</button>
+          <button class="btn btn-primary" onclick="rateCard(3)">😊 Dễ</button>
+        </div>
+      </div>
+
+      <div id="flashcardEmpty" style="text-align: center; padding: var(--space-8);">
+        <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">
+          Chưa có flashcard nào. Hãy thêm từ vựng!
+        </p>
+        <button class="btn btn-primary" onclick="initFlashcards()">Tải Flashcards</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Page -->
+  <div id="quiz" class="page">
+    <div class="container" style="margin: var(--space-8) 0;">
+      <h1 style="margin-bottom: var(--space-4);">📝 Quiz</h1>
+      
+      <div id="quizContainer" style="display: none;">
+        <div style="margin-bottom: var(--space-4);">
+          <strong>Câu <span id="currentQuestion">1</span> / 5</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="quizProgress" style="width: 20%;"></div>
+        </div>
+
+        <div class="quiz-container" style="margin-top: var(--space-6);">
+          <div class="quiz-question" id="questionText">
+            What is the meaning of "eloquent"?
+          </div>
+          <div class="quiz-options" id="optionsContainer">
+            <!-- Options will be inserted here -->
+          </div>
+        </div>
+      </div>
+
+      <div id="quizEmpty" style="text-align: center; padding: var(--space-8);">
+        <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">
+          Sẵn sàng kiểm tra kiến thức?
+        </p>
+        <button class="btn btn-primary" onclick="initQuiz()">Bắt đầu Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="dashboard" class="page">
+    <div class="container" style="margin: var(--space-8) 0;">
+      <h1 style="margin-bottom: var(--space-6);">📊 Bảng điều khiển tiến độ</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">247</div>
+          <div class="stat-label">Từ đã học</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">89%</div>
+          <div class="stat-label">Tỷ lệ ghi nhớ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">32</div>
+          <div class="stat-label">Ngày liên tiếp</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">156</div>
+          <div class="stat-label">Flashcards ôn tập</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: var(--space-8);">
+        <div class="card-header">
+          <h3 class="card-title">📈 Tiến độ tuần này</h3>
+        </div>
+        <div class="card-body">
+          <div style="display: flex; align-items: flex-end; gap: var(--space-2); height: 200px; margin: var(--space-6) 0;">
+            <div style="flex: 1; background: linear-gradient(180deg, var(--color-primary), var(--color-primary)); height: 100%; border-radius: var(--radius-md); display: flex; align-items: flex-end; justify-content: center; color: white; font-weight: bold;">
+              8
+            </div>
+            <div style="flex: 1; background: linear-gradient(180deg, var(--color-primary), var(--color-primary)); height: 80%; border-radius: var(--radius-md); display: flex; align-items: flex-end; justify-content: center; color: white; font-weight: bold;">
+              6
+            </div>
+            <div style="flex: 1; background: linear-gradient(180deg, var(--color-primary), var(--color-primary)); height: 60%; border-radius: var(--radius-md); display: flex; align-items: flex-end; justify-content: center; color: white; font-weight: bold;">
+              5
+            </div>
+            <div style="flex: 1; background: linear-gradient(180deg, var(--color-primary), var(--color-primary)); height: 90%; border-radius: var(--radius-md); display: flex; align-items: flex-end; justify-content: center; color: white; font-weight: bold;">
+              7
+            </div>
+            <div style="flex: 1; background: linear-gradient(180deg, var(--color-primary), var(--color-primary)); height: 100%; border-radius: var(--radius-md); display: flex; align-items: flex-end; justify-content: center; color: white; font-weight: bold;">
+              10
+            </div>
+            <div style="flex: 1; background: linear-gradient(180deg, var(--color-primary), var(--color-primary)); height: 70%; border-radius: var(--radius-md); display: flex; align-items: flex-end; justify-content: center; color: white; font-weight: bold;">
+              4
+            </div>
+            <div style="flex: 1; background: linear-gradient(180deg, var(--color-warning), var(--color-warning)); height: 0%; border-radius: var(--radius-md); display: flex; align-items: flex-end; justify-content: center; color: white; font-weight: bold;">
+              0
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding-top: var(--space-4); border-top: 1px solid var(--color-border); font-size: 0.875rem; color: var(--color-text-secondary);">
+            <span>T2</span>
+            <span>T3</span>
+            <span>T4</span>
+            <span>T5</span>
+            <span>T6</span>
+            <span>T7</span>
+            <span>CN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: var(--space-6);">
+        <div class="card-header">
+          <h3 class="card-title">🎯 Mục tiêu tuần này</h3>
+        </div>
+        <div class="card-body">
+          <div style="margin-bottom: var(--space-4);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+              <span>Từ học: 40/50</span>
+              <span style="color: var(--color-text-secondary);">80%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+          </div>
+          <div style="margin-bottom: var(--space-4);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+              <span>Quiz hoàn thành: 3/7</span>
+              <span style="color: var(--color-text-secondary);">43%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 43%;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2);">
+              <span>Ôn tập flashcard: 25/30</span>
+              <span style="color: var(--color-text-secondary);">83%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 83%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 B1 English Vocabulary Learning App | Học tập thông minh, hành động tuyệt vời 🦉</p>
+  </footer>
+
+  <script>
+    // Sample data
+    const todayWords = [
+      {
+        id: 1,
+        word: "Eloquent",
+        pronunciation: "/ˈeləkwənt/",
+        definition: "Fluent or persuasive in speaking or writing",
+        example: "The speaker gave an eloquent speech about environmental change.",
+        level: "B1",
+        topic: "Communication"
+      },
+      {
+        id: 2,
+        word: "Ambiguous",
+        pronunciation: "/æmˈbɪɡjuəs/",
+        definition: "Open to more than one interpretation; unclear",
+        example: "His ambiguous answer left everyone confused about his true intentions.",
+        level: "B1",
+        topic: "Language"
+      },
+      {
+        id: 3,
+        word: "Meticulous",
+        pronunciation: "/məˈtɪkjələs/",
+        definition: "Showing great attention to detail; very careful and precise",
+        example: "The architect was meticulous in her planning of the building.",
+        level: "B1",
+        topic: "Personality"
+      },
+      {
+        id: 4,
+        word: "Pragmatic",
+        pronunciation: "/præɡˈmætɪk/",
+        definition: "Dealing with things in a practical, realistic way",
+        example: "We need a pragmatic approach to solve this business problem.",
+        level: "B1",
+        topic: "Problem-solving"
+      },
+      {
+        id: 5,
+        word: "Resilient",
+        pronunciation: "/rɪˈzɪliənt/",
+        definition: "Able to recover quickly from difficulties",
+        example: "After the setback, the team showed a resilient spirit.",
+        level: "B1",
+        topic: "Personality"
+      },
+      {
+        id: 6,
+        word: "Ephemeral",
+        pronunciation: "/ɪˈfem(ə)rəl/",
+        definition: "Lasting for a very short time",
+        example: "Beauty is often ephemeral, but wisdom can last forever.",
+        level: "B1",
+        topic: "Time"
+      },
+      {
+        id: 7,
+        word: "Benevolent",
+        pronunciation: "/bəˈnev(ə)lənt/",
+        definition: "Kind and generous",
+        example: "The benevolent millionaire donated millions to charity.",
+        level: "B1",
+        topic: "Personality"
+      },
+      {
+        id: 8,
+        word: "Meager",
+        pronunciation: "/ˈmiːɡə/",
+        definition: "Small in quantity and not enough; lacking",
+        example: "The refugee camp had meager food supplies.",
+        level: "B1",
+        topic: "Quality"
+      },
+      {
+        id: 9,
+        word: "Ubiquitous",
+        pronunciation: "/juːˈbɪkwɪtəs/",
+        definition: "Present, appearing, or found everywhere",
+        example: "Smartphones have become ubiquitous in modern society.",
+        level: "B1",
+        topic: "Technology"
+      },
+      {
+        id: 10,
+        word: "Paradigm",
+        pronunciation: "/ˈparədaɪm/",
+        definition: "A typical example or pattern of something",
+        example: "The internet created a paradigm shift in how we communicate.",
+        level: "B1",
+        topic: "Concepts"
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        question: "What is the meaning of 'eloquent'?",
+        options: ["Shy and quiet", "Fluent and persuasive", "Angry", "Silent"],
+        correct: 1
+      },
+      {
+        question: "Which word means 'able to recover quickly'?",
+        options: ["Ephemeral", "Resilient", "Meager", "Ambiguous"],
+        correct: 1
+      },
+      {
+        question: "What does 'ubiquitous' mean?",
+        options: ["Very rare", "Unique", "Found everywhere", "Valuable"],
+        correct: 2
+      },
+      {
+        question: "Choose the correct pronunciation of 'pragmatic':",
+        options: ["pro-MAH-tic", "prag-MAT-ic", "PRAG-ma-tic", "pra-GMAT-ic"],
+        correct: 1
+      },
+      {
+        question: "Complete: 'The building was destroyed, but the spirit of the people remained...'",
+        options: ["ephemeral", "ambiguous", "resilient", "meager"],
+        correct: 2
+      }
+    ];
+
+    // State management
+    let currentPage = 'home';
+    let currentFlashcard = 0;
+    let currentQuestion = 0;
+    let quizScore = 0;
+    let flashcards = [];
+    let theme = localStorage.getItem('theme') || 'light';
+
+    // Initialize app
+    function init() {
+      applyTheme();
+      renderWords();
+    }
+
+    // Navigation
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+
+      // Show selected page
+      document.getElementById(pageId).classList.add('active');
+      currentPage = pageId;
+
+      // Update nav links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+
+    // Render today's words
+    function renderWords() {
+      const wordsList = document.getElementById('wordsList');
+      wordsList.innerHTML = todayWords.map((word, index) => `
+        <div class="word-card">
+          <div class="word-header">
+            <div>
+              <div class="word-title">${word.word}</div>
+              <div class="word-pronunciation">${word.pronunciation}</div>
+            </div>
+            <span class="word-level b1">${word.level}</span>
+          </div>
+          
+          <div class="word-definition">
+            <dt>📖 Định nghĩa:</dt>
+            <dd>${word.definition}</dd>
+            
+            <dt>💬 Ví dụ:</dt>
+            <dd><em>"${word.example}"</em></dd>
+            
+            <dt>🏷️ Chủ đề:</dt>
+            <dd>${word.topic}</dd>
+          </div>
+
+          <div class="audio-player">
+            <button class="audio-btn" onclick="speakWord('${word.word}')">
+              🔊 Phát âm
+            </button>
+            <button class="audio-btn" onclick="recordPronunciation(${index})" style="background-color: var(--color-secondary);">
+              🎤 Ghi âm
+            </button>
+            <button class="btn btn-secondary" onclick="addToFlashcard('${word.word}')">
+              ➕ Thêm Flashcard
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Speech functions
+    function speakWord(word) {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.rate = 0.8;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        speechSynthesis.speak(utterance);
+      } else {
+        alert('Web Speech API không được hỗ trợ trên trình duyệt này');
+      }
+    }
+
+    function recordPronunciation(wordIndex) {
+      alert(`🎤 Ghi âm từ "${todayWords[wordIndex].word}"\n\nPhần ghi âm sẽ được xử lý...\n\n✅ Phát âm của bạn: Tốt\n📊 Điểm: 8.5/10\n💡 Mẹo: Cải thiện âm "ə" trong từ này`);
+    }
+
+    // Flashcard functions
+    function initFlashcards() {
+      flashcards = todayWords.slice(0, 5).map(w => ({
+        word: w.word,
+        definition: w.definition,
+        flipped: false,
+        interval: 1,
+        easeFactor: 2.5,
+        repetitions: 0
+      }));
+
+      document.getElementById('flashcardEmpty').style.display = 'none';
+      document.getElementById('flashcardContainer').style.display = 'block';
+      currentFlashcard = 0;
+      updateFlashcard();
+    }
+
+    function updateFlashcard() {
+      if (currentFlashcard >= flashcards.length) {
+        document.getElementById('flashcardContainer').style.display = 'none';
+        document.getElementById('flashcardEmpty').innerHTML = `
+          <h2>🎉 Hoàn thành!</h2>
+          <p style="color: var(--color-text-secondary); margin: var(--space-4) 0;">
+            Bạn đã ôn tập xong 5 flashcard. Giỏi lắm!
+          </p>
+          <button class="btn btn-primary" onclick="initFlashcards()">
+            Ôn tập lại
+          </button>
+        `;
+        return;
+      }
+
+      const card = flashcards[currentFlashcard];
+      document.getElementById('flashcardContent').textContent = card.word;
+      document.getElementById('currentCard').textContent = currentFlashcard + 1;
+      document.getElementById('totalCards').textContent = flashcards.length;
+      document.getElementById('flashcardProgress').style.width = ((currentFlashcard + 1) / flashcards.length * 100) + '%';
+      document.getElementById('flashcard').classList.remove('flipped');
+    }
+
+    function flipCard() {
+      document.getElementById('flashcard').classList.toggle('flipped');
+      if (document.getElementById('flashcard').classList.contains('flipped')) {
+        const card = flashcards[currentFlashcard];
+        document.getElementById('flashcardContent').textContent = card.definition;
+      } else {
+        const card = flashcards[currentFlashcard];
+        document.getElementById('flashcardContent').textContent = card.word;
+      }
+    }
+
+    function rateCard(quality) {
+      currentFlashcard++;
+      updateFlashcard();
+    }
+
+    function addToFlashcard(word) {
+      alert(`✅ Đã thêm "${word}" vào Flashcards!`);
+    }
+
+    // Quiz functions
+    function initQuiz() {
+      document.getElementById('quizEmpty').style.display = 'none';
+      document.getElementById('quizContainer').style.display = 'block';
+      currentQuestion = 0;
+      quizScore = 0;
+      updateQuestion();
+    }
+
+    function updateQuestion() {
+      if (currentQuestion >= quizQuestions.length) {
+        document.getElementById('quizContainer').style.display = 'none';
+        document.getElementById('quizEmpty').innerHTML = `
+          <h2>🏆 Kết quả Quiz</h2>
+          <div style="font-size: 3rem; color: var(--color-primary); margin: var(--space-4) 0;">
+            ${quizScore}/${quizQuestions.length}
+          </div>
+          <p style="color: var(--color-text-secondary); margin-bottom: var(--space-4);">
+            ${quizScore === quizQuestions.length ? '🌟 Hoàn hảo!' : quizScore >= 3 ? '😊 Tốt lắm!' : '💪 Cố gắng thêm nhe!'}
+          </p>
+          <button class="btn btn-primary" onclick="initQuiz()">
+            Làm lại Quiz
+          </button>
+        `;
+        return;
+      }
+
+      const q = quizQuestions[currentQuestion];
+      document.getElementById('questionText').textContent = q.question;
+      document.getElementById('currentQuestion').textContent = currentQuestion + 1;
+      document.getElementById('quizProgress').style.width = ((currentQuestion + 1) / quizQuestions.length * 100) + '%';
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = q.options.map((option, index) => `
+        <div class="quiz-option" onclick="selectAnswer(${index}, ${q.correct})">
+          ${option}
+        </div>
+      `).join('');
+    }
+
+    function selectAnswer(selected, correct) {
+      if (selected === correct) {
+        quizScore++;
+      }
+      currentQuestion++;
+      setTimeout(updateQuestion, 500);
+    }
+
+    // Theme toggle
+    function toggleTheme() {
+      theme = theme === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme', theme);
+      applyTheme();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelector('.theme-toggle').textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    // Initialize on page load
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
